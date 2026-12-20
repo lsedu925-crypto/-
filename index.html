@@ -1187,6 +1187,20 @@
       hero: { fontFamily: "'Do Hyeon', sans-serif", fontScale: "0.9", color: "" }
     };
 
+    (function syncUpdatedDefaults() {
+      try {
+        if (localStorage.getItem("site_patch_culture_img") !== "2") {
+          const raw = localStorage.getItem("site_program_culture");
+          if (raw) {
+            const obj = JSON.parse(raw);
+            obj.img = "program-culture.png";
+            localStorage.setItem("site_program_culture", JSON.stringify(obj));
+          }
+          localStorage.setItem("site_patch_culture_img", "2");
+        }
+      } catch (e) {}
+    })();
+
     function getStore(key, fallback) {
       try {
         const raw = localStorage.getItem("site_" + key);
