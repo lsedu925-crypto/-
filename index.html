@@ -804,6 +804,7 @@
   <div class="admin-bar" id="adminBar">
     <span>✏️ 관리자 모드 켜짐 — 수정할 영역의 버튼을 눌러 바로 고치세요</span>
     <div class="admin-bar-actions">
+      <button type="button" class="admin-bar-btn" id="exportChangesBtn">📋 수정 내용 복사</button>
       <button type="button" class="admin-bar-btn" id="resetAllBtn">기본값 복원</button>
       <button type="button" class="admin-bar-btn solid" id="adminOffBtn">완료</button>
     </div>
@@ -975,6 +976,27 @@
       </div>
     </div>
   </footer>
+
+  <!-- Admin Password Modal -->
+  <div id="adminPinModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet" style="max-width:400px;">
+      <div class="modal-top">
+        <div>
+          <h3 class="section-title" style="margin-bottom:4px;font-size:20px;">🔐 관리자 모드</h3>
+          <p class="section-sub" style="font-size:13px;">관리자 비밀번호를 입력해 주세요.</p>
+        </div>
+        <button type="button" id="adminPinClose" class="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <form id="adminPinForm">
+        <div class="field" style="margin-bottom:12px;">
+          <label for="adminPinInput">비밀번호</label>
+          <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호 입력" required>
+        </div>
+        <div id="adminPinError" style="color:#c0392b;font-size:13px;min-height:18px;margin-bottom:10px;"></div>
+        <button type="submit" class="btn-primary" style="width:100%;">확인</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Program Detail Modal -->
   <div id="programModal" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -1328,14 +1350,68 @@
     const adminToggleBtn = document.getElementById("adminToggleBtn");
     const adminOffBtn = document.getElementById("adminOffBtn");
     const resetAllBtn = document.getElementById("resetAllBtn");
+    const exportChangesBtn = document.getElementById("exportChangesBtn");
+    const adminPinModal = document.getElementById("adminPinModal");
+    const adminPinForm = document.getElementById("adminPinForm");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const adminPinError = document.getElementById("adminPinError");
+    const ADMIN_HASH = "81c562b4448a1e682cf8ae68dfc7df951fa580ff83e19d40bcd7aafea3091b33";
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
 
     function setAdminMode(on) {
       document.body.classList.toggle("admin-on", on);
       if (on) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    adminToggleBtn.addEventListener("click", () => setAdminMode(true));
+    adminToggleBtn.addEventListener("click", () => {
+      if (sessionStorage.getItem("hamkke_admin_ok") === "1") {
+        setAdminMode(true);
+        return;
+      }
+      adminPinError.textContent = "";
+      adminPinInput.value = "";
+      adminPinModal.classList.add("open");
+      setTimeout(() => adminPinInput.focus(), 50);
+    });
+    document.getElementById("adminPinClose").addEventListener("click", () => adminPinModal.classList.remove("open"));
+    adminPinModal.addEventListener("click", e => { if (e.target === adminPinModal) adminPinModal.classList.remove("open"); });
+
+    adminPinForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const digest = await sha256Hex(adminPinInput.value.trim());
+      if (digest === ADMIN_HASH) {
+        sessionStorage.setItem("hamkke_admin_ok", "1");
+        adminPinModal.classList.remove("open");
+        setAdminMode(true);
+      } else {
+        adminPinError.textContent = "비밀번호가 맞지 않습니다.";
+        adminPinInput.select();
+      }
+    });
+
     adminOffBtn.addEventListener("click", () => setAdminMode(false));
+
+    exportChangesBtn.addEventListener("click", async () => {
+      const keys = ["hero", "stats", "vision", "instructor", "reviews", "contact", "inquiry",
+       "program_activeadmin", "program_speech", "program_culture", "program_emotion"];
+      const out = {};
+      keys.forEach(k => {
+        const v = localStorage.getItem("site_" + k);
+        if (v) { try { out[k] = JSON.parse(v); } catch { out[k] = v; } }
+      });
+      const json = JSON.stringify(out, null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        exportChangesBtn.textContent = "✓ 복사됨! 봉자에게 보내주세요";
+        setTimeout(() => { exportChangesBtn.textContent = "📋 수정 내용 복사"; }, 3500);
+      } catch {
+        window.prompt("아래 내용을 복사해서 봉자에게 보내주세요:", json);
+      }
+    });
 
     let resetArmed = false;
     resetAllBtn.addEventListener("click", () => {
