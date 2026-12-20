@@ -529,6 +529,8 @@
     @media (min-width: 760px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
 
     .review-card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -538,6 +540,19 @@
       justify-content: space-between;
       gap: 16px;
     }
+
+    .review-bg {
+      position: absolute;
+      inset: -10px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(3px);
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .review-card > *:not(.review-bg) { position: relative; z-index: 1; }
 
     .review-text { font-size: 0.93rem; line-height: 1.65; }
     .review-author { font-size: 0.86rem; font-weight: 700; }
@@ -1143,9 +1158,9 @@
         ]
       },
       reviews: [
-        { text: "\"많은 직원들이 적극행정 강의를 듣고 책임감에 대해 생각해 보게 되었다고 대만족을 했습니다! 저에게도 긍정적인 동기부여가 생겼으며, 앞으로 남은 공직생활의 방향성이 잡힌 계기가 되었습니다.\"", author: "김OO 주무관", org: "A 광역시청" },
-        { text: "\"스피치 교육 후 보고와 발표에 대한 자신감이 크게 향상되었습니다. 실습 위주의 교육이라 현장에서 바로 활용할 수 있어 매우 만족합니다.\"", author: "박OO 과장", org: "K 공기업" },
-        { text: "\"조직문화 워크숍을 통해 부서 간 소통이 활발해지고 협업 문화가 자연스럽게 형성되었습니다. 교육 효과가 장기적으로 지속되고 있습니다.\"", author: "이OO 부장", org: "S 대기업" }
+        { text: "\"많은 직원들이 적극행정 강의를 듣고 책임감에 대해 생각해 보게 되었다고 대만족을 했습니다! 저에게도 긍정적인 동기부여가 생겼으며, 앞으로 남은 공직생활의 방향성이 잡힌 계기가 되었습니다.\"", author: "김OO 주무관", org: "A 광역시청", bg: "review-bg-1.png" },
+        { text: "\"스피치 교육 후 보고와 발표에 대한 자신감이 크게 향상되었습니다. 실습 위주의 교육이라 현장에서 바로 활용할 수 있어 매우 만족합니다.\"", author: "박OO 과장", org: "K 공기업", bg: "review-bg-2.png" },
+        { text: "\"조직문화 워크숍을 통해 부서 간 소통이 활발해지고 협업 문화가 자연스럽게 형성되었습니다. 교육 효과가 장기적으로 지속되고 있습니다.\"", author: "이OO 부장", org: "S 대기업", bg: "review-bg-3.png" }
       ],
       contact: {
         org: "함께성장컨설팅 (대표 이승은)",
@@ -1278,9 +1293,16 @@
       const reviews = getStore("reviews", DEFAULTS.reviews);
       const reviewsGrid = document.getElementById("reviewsGrid");
       reviewsGrid.innerHTML = "";
-      reviews.forEach(r => {
+      reviews.forEach((r, idx) => {
         const art = document.createElement("article");
         art.className = "review-card";
+        const bgUrl = r.bg || (DEFAULTS.reviews[idx] && DEFAULTS.reviews[idx].bg) || "";
+        if (bgUrl) {
+          const bgDiv = document.createElement("div");
+          bgDiv.className = "review-bg";
+          bgDiv.style.backgroundImage = `url("${bgUrl}")`;
+          art.appendChild(bgDiv);
+        }
         const p = document.createElement("p"); p.className = "review-text"; p.textContent = r.text;
         const meta = document.createElement("div");
         const au = document.createElement("div"); au.className = "review-author"; au.textContent = r.author;
