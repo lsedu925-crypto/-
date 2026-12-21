@@ -1267,7 +1267,7 @@
     // 페이지 로드 시 서버 DB의 저장본을 내려받아 DEFAULTS/DEFAULT_STYLES 위에 반영
     async function loadRemoteState() {
       try {
-        const res = await fetch(SUPABASE_URL + "/rest/v1/site_content?id=eq.main&select=data&t=" + Date.now(), {
+        const res = await fetch(SUPABASE_URL + "/rest/v1/site_content?id=eq.main&select=data", {
           headers: supabaseHeaders({ "Accept": "application/json" }),
           cache: "no-store"
         });
