@@ -1276,8 +1276,7 @@
         const data = rows && rows[0] && rows[0].data;
         if (!data || typeof data !== "object" || Array.isArray(data)) return false;
         const keys = Object.keys(data);
-        if (keys.length === 0) return false;
-        // 서버 DB에 저장본이 있으면 그것이 기준: 기기의 이전 캐시는 정리하고 저장본을 적용
+        // 서버 DB가 기준: 기기의 이전 캐시는 정리하고 서버 저장본(없으면 기본값)을 적용
         SITE_STATE_KEYS.forEach(k => { try { localStorage.removeItem("site_" + k); } catch (e) {} });
         STYLE_TARGETS.forEach(t => { try { localStorage.removeItem("site_style_" + t); } catch (e) {} });
         keys.forEach(k => {
