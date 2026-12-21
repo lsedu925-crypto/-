@@ -1106,6 +1106,10 @@
               <label for="memo" id="memoLabel">희망 일정 · 대상 인원 · 요청사항</label>
               <textarea id="memo" class="form-textarea" placeholder="예: 3월 중 전 직원 80명 대상 2시간 특강 희망합니다."></textarea>
             </div>
+            <div class="form-group">
+              <label for="inquiryManager" id="inquiryManagerLabel">담당자 성함 및 연락처</label>
+              <input id="inquiryManager" class="form-input" type="text" placeholder="예: 홍길동 담당자 / 010-1234-5678, example@org.kr">
+            </div>
             <button type="submit" id="inquirySubmitBtn" class="btn-primary" style="width:100%;">문의 초안 저장하기</button>
             <div id="formStatus" class="form-status"></div>
             <button type="button" class="admin-edit-btn" data-edit="inquiry" style="margin-top:12px;">✎ 강의 의뢰 문구·항목 수정</button>
@@ -1308,6 +1312,8 @@
         orgPlaceholder: "예: OO광역시청 인재개발과",
         memoLabel: "희망 일정 · 대상 인원 · 요청사항",
         memoPlaceholder: "예: 3월 중 전 직원 80명 대상 2시간 특강 희망합니다.",
+        managerLabel: "담당자 성함 및 연락처",
+        managerPlaceholder: "예: 홍길동 담당자 / 010-1234-5678, example@org.kr",
         submitText: "강의 의뢰 보내기",
         email: "eunoiaedu@naver.com"
       }
@@ -1400,7 +1406,7 @@
       inquiry: [
         { key: "title", label: "제목", zoneSel: "#contactTitle", note: "연락처 영역 맨 위 제목에 적용됩니다.", sample: "조직의 변화, 지금 시작하세요" },
         { key: "sub", label: "설명", zoneSel: "#contactSub", note: "연락처 영역 제목 아래 설명에 적용됩니다.", sample: "교육 전 상담부터 사후 관리까지" },
-        { key: "label", label: "입력칸 라벨", zoneSel: "#inquiryForm .form-group > label", note: "관심 교육 분야 · 첫 번째 입력칸 이름 · 두 번째 입력칸 이름 라벨 3개에 모두 적용됩니다.", sample: "관심 교육 분야 (복수 선택 가능)" },
+        { key: "label", label: "입력칸 라벨", zoneSel: "#inquiryForm .form-group > label", note: "관심 교육 분야 · 기관/기업명 · 요청사항 · 담당자 성함 및 연락처 라벨 4개에 모두 적용됩니다.", sample: "관심 교육 분야 (복수 선택 가능)" },
         { key: "submit", label: "제출 버튼 문구", zoneSel: "#inquirySubmitBtn", note: "강의 의뢰 버튼 문구에 적용됩니다.", sample: "문의 초안 저장하기" }
       ]
     };
@@ -1520,6 +1526,17 @@
       } catch (e) {
         return fallback;
       }
+    }
+
+    // 저장된 inquiry 객체에 새 필드(담당자 성함 및 연락처 라벨/예시)가 없어도 기본값으로 안전하게 채운다
+    function getInquiry() {
+      const d = DEFAULTS.inquiry;
+      const stored = getStore("inquiry", null);
+      const merged = Object.assign({}, d, (stored && typeof stored === "object" && !Array.isArray(stored)) ? stored : {});
+      if (!Array.isArray(merged.topics)) merged.topics = d.topics.slice();
+      if (merged.managerLabel === undefined || merged.managerLabel === null || merged.managerLabel === "") merged.managerLabel = d.managerLabel;
+      if (merged.managerPlaceholder === undefined || merged.managerPlaceholder === null || merged.managerPlaceholder === "") merged.managerPlaceholder = d.managerPlaceholder;
+      return merged;
     }
 
     function setStore(key, val) {
@@ -1649,7 +1666,7 @@
       phoneLink.href = "tel:" + contact.phone.replace(/[^0-9+]/g, "");
       document.getElementById("footerInfo").textContent = `${contact.org} · ${contact.addr}`;
 
-      const inq = getStore("inquiry", DEFAULTS.inquiry);
+      const inq = getInquiry();
       document.getElementById("contactTitle").textContent = inq.title;
       document.getElementById("contactSub").textContent = inq.sub;
       document.getElementById("inquiryTopicsLabel").textContent = inq.topicsLabel;
@@ -1657,6 +1674,8 @@
       document.getElementById("orgName").placeholder = inq.orgPlaceholder;
       document.getElementById("memoLabel").textContent = inq.memoLabel;
       document.getElementById("memo").placeholder = inq.memoPlaceholder;
+      document.getElementById("inquiryManagerLabel").textContent = inq.managerLabel;
+      document.getElementById("inquiryManager").placeholder = inq.managerPlaceholder;
       document.getElementById("inquirySubmitBtn").textContent = inq.submitText;
 
       const chipsWrap = document.getElementById("topicChips");
@@ -2321,7 +2340,7 @@
         addStylePanel(partOf(target, "value"), target, addInput("전화번호", "phone", d.phone));
       } else if (target === "inquiry") {
         document.getElementById("editModalTitle").textContent = "강의 의뢰 문구 · 항목 수정";
-        const d = getStore("inquiry", DEFAULTS.inquiry);
+        const d = getInquiry();
         addStylePanel(partOf(target, "title"), target, addInput("섹션 제목", "title", d.title));
         addStylePanel(partOf(target, "sub"), target, addInput("섹션 설명", "sub", d.sub, true));
         addStylePanel(partOf(target, "label"), target, addInput("분야 라벨", "topicsLabel", d.topicsLabel));
@@ -2330,6 +2349,8 @@
         addInput("첫 번째 입력칸 예시 문구", "orgPlaceholder", d.orgPlaceholder);
         addInput("두 번째 입력칸 이름", "memoLabel", d.memoLabel);
         addInput("두 번째 입력칸 예시 문구", "memoPlaceholder", d.memoPlaceholder);
+        addInput("세 번째 입력칸 이름 (담당자 성함 · 연락처)", "managerLabel", d.managerLabel);
+        addInput("세 번째 입력칸 예시 문구", "managerPlaceholder", d.managerPlaceholder);
         addStylePanel(partOf(target, "submit"), target, addInput("제출 버튼 문구", "submitText", d.submitText));
         addInput("문의 받을 이메일 주소", "email", d.email || "eunoiaedu@naver.com");
       }
@@ -2404,6 +2425,8 @@
           orgPlaceholder: fd.get("orgPlaceholder"),
           memoLabel: fd.get("memoLabel"),
           memoPlaceholder: fd.get("memoPlaceholder"),
+          managerLabel: fd.get("managerLabel"),
+          managerPlaceholder: fd.get("managerPlaceholder"),
           submitText: fd.get("submitText"),
           email: fd.get("email") || "eunoiaedu@naver.com"
         });
@@ -2428,6 +2451,7 @@
     // Inquiry form
     const orgInput = document.getElementById("orgName");
     const memoInput = document.getElementById("memo");
+    const managerInput = document.getElementById("inquiryManager");
     const formStatus = document.getElementById("formStatus");
 
     function saveInquiryDraft() {
@@ -2435,6 +2459,7 @@
       localStorage.setItem("inquiry_topics", JSON.stringify(topics));
       localStorage.setItem("inquiry_org", orgInput.value);
       localStorage.setItem("inquiry_memo", memoInput.value);
+      localStorage.setItem("inquiry_manager", managerInput.value);
     }
 
     document.querySelectorAll(".topic-chip").forEach(chip => {
@@ -2442,6 +2467,7 @@
     });
     orgInput.addEventListener("input", saveInquiryDraft);
     memoInput.addEventListener("input", saveInquiryDraft);
+    managerInput.addEventListener("input", saveInquiryDraft);
 
     document.getElementById("inquiryForm").addEventListener("submit", async e => {
       e.preventDefault();
@@ -2449,8 +2475,9 @@
       const topics = Array.from(document.querySelectorAll(".topic-chip.active")).map(c => c.dataset.topic).join(", ") || "미선택";
       const org = orgInput.value.trim() || "기관명 미입력";
       const memo = memoInput.value.trim() || "(내용 없음)";
+      const manager = managerInput.value.trim() || "미입력";
       const contact = getStore("contact", DEFAULTS.contact);
-      const inq = getStore("inquiry", DEFAULTS.inquiry);
+      const inq = getInquiry();
       const toEmail = (inq.email || "eunoiaedu@naver.com").trim();
       const submitBtn = document.getElementById("inquirySubmitBtn");
 
@@ -2469,7 +2496,8 @@
               _subject: `[함께성장컨설팅 강의의뢰] ${org} (${topics})`,
               기관명: org,
               관심분야: topics,
-              요청사항: memo
+              요청사항: memo,
+              담당자성함및연락처: manager
             })
           });
           if (res.ok) sentByWeb = true;
@@ -2483,7 +2511,7 @@
         formStatus.textContent = `문의가 ${toEmail} 로 전송되었습니다! 빠르게 확인 후 연락드리겠습니다.`;
       } else {
         const subject = encodeURIComponent(`[강의 의뢰] ${org} - ${topics}`);
-        const body = encodeURIComponent(`기관/기업명: ${org}\n관심 교육 분야: ${topics}\n\n희망 일정 및 요청사항:\n${memo}`);
+        const body = encodeURIComponent(`기관/기업명: ${org}\n관심 교육 분야: ${topics}\n담당자 성함 및 연락처: ${manager}\n\n희망 일정 및 요청사항:\n${memo}`);
         const mailtoUrl = `mailto:${toEmail}?subject=${subject}&body=${body}`;
         formStatus.innerHTML = `문의 내용이 준비되었어요! 아래 버튼을 누르면 메일 앱에서 <strong>${toEmail}</strong>(으)로 바로 보낼 수 있습니다.<br><a href="${mailtoUrl}" class="btn-primary" style="margin-top:10px; padding:10px 16px; font-size:0.86rem; width:100%;">📧 메일 앱으로 바로 보내기</a><div style="margin-top:8px; font-size:0.8rem;">또는 전화(${contact.phone})로 바로 문의하실 수 있어요.</div>`;
       }
@@ -2500,6 +2528,7 @@
       }
       if (localStorage.getItem("inquiry_org")) orgInput.value = localStorage.getItem("inquiry_org");
       if (localStorage.getItem("inquiry_memo")) memoInput.value = localStorage.getItem("inquiry_memo");
+      if (localStorage.getItem("inquiry_manager")) managerInput.value = localStorage.getItem("inquiry_manager");
     } catch (e) {}
 
     renderAll();
