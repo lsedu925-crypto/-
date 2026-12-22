@@ -615,6 +615,7 @@
     @media (min-width: 560px) { .career-grid { grid-template-columns: 1fr 1fr; gap: 10px 20px; } }
 
     .career-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.93rem; color: var(--ink-muted); }
+    .career-item.no-badge { color: var(--ink); font-weight: 600; }
     .career-badge {
       flex-shrink: 0;
       font-size: 0.76rem;
@@ -1376,6 +1377,7 @@
         quote: "\"함께 성장하는 조직을 만들어가는 이승은입니다.\"",
         img: "instructor.png",
         careers: [
+          "고려대학교 행정전문대학원 정책학 석사",
           "現 함께성장컨설팅 대표",
           "現 인사혁신처 적극행정 전담강사",
           "現 한국표준협회 전문위원",
@@ -1609,6 +1611,21 @@
           localStorage.setItem("site_patch_culture_img", "2");
         }
       } catch (e) {}
+      // 1회성 패치: 기기에 캐시된 이력(site_instructor) 맨 위에 대학원 학력을 추가
+      try {
+        if (localStorage.getItem("site_patch_instructor_edu") !== "1") {
+          const DEGREE = "고려대학교 행정전문대학원 정책학 석사";
+          const raw = localStorage.getItem("site_instructor");
+          if (raw) {
+            const obj = JSON.parse(raw);
+            if (obj && Array.isArray(obj.careers) && obj.careers.indexOf(DEGREE) === -1) {
+              obj.careers.unshift(DEGREE);
+              localStorage.setItem("site_instructor", JSON.stringify(obj));
+            }
+          }
+          localStorage.setItem("site_patch_instructor_edu", "1");
+        }
+      } catch (e) {}
     })();
 
     function getStore(key, fallback) {
@@ -1718,13 +1735,21 @@
         if (!trimmed) return;
         const item = document.createElement("div");
         item.className = "career-item";
-        const badge = document.createElement("span");
-        const isPrev = trimmed.startsWith("前") || trimmed.startsWith("전 ");
-        badge.className = "career-badge" + (isPrev ? " prev" : "");
-        badge.textContent = isPrev ? "前" : "現";
+        const isCur = trimmed.startsWith("現") || trimmed.startsWith("현 ");
+        const isPrev = !isCur && (trimmed.startsWith("前") || trimmed.startsWith("전 "));
         const txt = document.createElement("span");
-        txt.textContent = trimmed.replace(/^(現|前|현|전)\s*/, "");
-        item.append(badge, txt);
+        if (isCur || isPrev) {
+          const badge = document.createElement("span");
+          badge.className = "career-badge" + (isPrev ? " prev" : "");
+          badge.textContent = isPrev ? "前" : "現";
+          txt.textContent = trimmed.replace(/^(現|前|현|전)\s*/, "");
+          item.append(badge, txt);
+        } else {
+          // 現/前 접두어가 없는 항목(예: 학력)은 배지 없이 텍스트만 표시
+          item.classList.add("no-badge");
+          txt.textContent = trimmed;
+          item.append(txt);
+        }
         careerGrid.appendChild(item);
       });
 
@@ -2408,7 +2433,7 @@
         addStylePanel(partOf(target, "secTitle"), target, null);
         addStylePanel(partOf(target, "secSub"), target, null);
         addStylePanel(partOf(target, "quote"), target, addInput("대표 한마디", "quote", d.quote));
-        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩, 現 또는 前으로 시작)", "careers", d.careers.join("\n"), true));
+        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 배지가 붙고, 아니면 배지 없이 표시)", "careers", d.careers.join("\n"), true));
         addPhotoPicker("프로필 사진 바꾸기", d.img);
       } else if (target === "reviews") {
         document.getElementById("editModalTitle").textContent = "교육 후기 수정";
