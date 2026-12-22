@@ -615,18 +615,27 @@
     @media (min-width: 560px) { .career-grid { grid-template-columns: 1fr 1fr; gap: 10px 20px; } }
 
     .career-item { display: flex; align-items: flex-start; gap: 8px; font-size: 0.93rem; color: var(--ink-muted); }
-    .career-item.no-badge { color: var(--ink); font-weight: 600; }
     .career-badge {
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 24px;
       font-size: 0.76rem;
       font-weight: 700;
-      padding: 2px 7px;
+      line-height: 1;
       border-radius: 6px;
       margin-top: 2px;
       background: var(--accent-soft);
       color: var(--accent);
     }
     .career-badge.prev { background: var(--surface-alt); color: var(--ink-muted); }
+    .career-badge.edu { background: #E8EDF3; color: #44566D; }
+    .career-badge.edu svg { width: 14px; height: 14px; display: block; }
+    @media (prefers-color-scheme: dark) {
+      .career-badge.edu { background: rgba(169, 181, 196, 0.16); color: #C3CFDC; }
+    }
 
     /* Process */
     .process-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
@@ -1745,10 +1754,13 @@
           txt.textContent = trimmed.replace(/^(現|前|현|전)\s*/, "");
           item.append(badge, txt);
         } else {
-          // 現/前 접두어가 없는 항목(예: 학력)은 배지 없이 텍스트만 표시
-          item.classList.add("no-badge");
+          // 現/前 접두어가 없는 항목(예: 학력)은 같은 크기의 책 아이콘 배지로 표시
+          const badge = document.createElement("span");
+          badge.className = "career-badge edu";
+          badge.setAttribute("aria-label", "학력");
+          badge.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>';
           txt.textContent = trimmed;
-          item.append(txt);
+          item.append(badge, txt);
         }
         careerGrid.appendChild(item);
       });
@@ -2433,7 +2445,7 @@
         addStylePanel(partOf(target, "secTitle"), target, null);
         addStylePanel(partOf(target, "secSub"), target, null);
         addStylePanel(partOf(target, "quote"), target, addInput("대표 한마디", "quote", d.quote));
-        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 배지가 붙고, 아니면 배지 없이 표시)", "careers", d.careers.join("\n"), true));
+        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 現/前 배지, 아니면 책 아이콘 배지)", "careers", d.careers.join("\n"), true));
         addPhotoPicker("프로필 사진 바꾸기", d.img);
       } else if (target === "reviews") {
         document.getElementById("editModalTitle").textContent = "교육 후기 수정";
