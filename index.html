@@ -1037,6 +1037,331 @@
     }
     .contact-info-label { color: var(--ink); font-weight: 700; }
     .contact-phone-link { color: var(--accent); font-weight: 700; }
+
+    /* ── 1분 자가진단 (교육 니즈 진단) ───────────────────────────── */
+    #diagnosis { scroll-margin-top: 72px; }
+    .diagnosis-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 860px) {
+      .diagnosis-box { padding: 40px; grid-template-columns: 0.92fr 1.08fr; gap: 40px; align-items: stretch; }
+    }
+    .diagnosis-intro { min-width: 0; display: flex; flex-direction: column; }
+    .diagnosis-banner {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 18px;
+      box-shadow: 0 8px 22px rgba(19, 34, 56, 0.10);
+    }
+    .diagnosis-banner img { width: 100%; height: 100%; object-fit: cover; }
+    .diagnosis-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .diagnosis-heading {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      line-height: 1.34;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+    .diagnosis-lead {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .diagnosis-areas { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .diagnosis-area {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px 5px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      font-size: 0.79rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .diagnosis-area .n {
+      display: inline-grid;
+      place-items: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #F7F5F0;
+      font-size: 0.68rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .diagnosis-area .n { background: var(--accent); color: #0F1722; }
+    }
+    .diagnosis-meta { margin-top: auto; font-size: 0.8rem; color: var(--ink-muted); word-break: keep-all; }
+
+    .diag-panel {
+      --dp-text: #F7F5F0;
+      --dp-muted: rgba(242, 239, 233, 0.74);
+      --dp-line: rgba(247, 245, 240, 0.17);
+      --dp-fill: rgba(247, 245, 240, 0.06);
+      --dp-accent: #F29B6E;
+      --dp-gold: #E0B86B;
+      --dp-sage: #9DBBA6;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, #1A2E4A 0%, #132238 58%, #0F1B2E 100%);
+      color: var(--dp-text);
+      border-radius: 20px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 36px rgba(19, 34, 56, 0.22);
+    }
+    @media (min-width: 860px) { .diag-panel { padding: 28px 26px; } }
+    .diagnosis-box .hidden { display: none !important; }
+    .diag-view { min-width: 0; }
+    .diag-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dp-muted);
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+    .diag-progress-row span:last-child { color: var(--dp-gold); }
+    .diag-progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--dp-line);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .diag-progress-fill {
+      height: 100%;
+      width: 20%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #E07A4B, var(--dp-gold));
+      transition: width 0.3s ease;
+    }
+    .diag-cat {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--dp-gold);
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+    .diag-q {
+      font-size: 1.06rem;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 18px;
+      word-break: keep-all;
+      min-height: 4.5em;
+    }
+    @media (min-width: 860px) { .diag-q { font-size: 1.13rem; min-height: 4.5em; } }
+    .diag-options { display: grid; gap: 9px; }
+    .diag-opt {
+      width: 100%;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 13px;
+      border: 1.5px solid var(--dp-line);
+      background: var(--dp-fill);
+      color: var(--dp-text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-align: left;
+      line-height: 1.35;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.08s ease, color 0.16s ease;
+    }
+    .diag-opt:hover { border-color: rgba(242, 155, 110, 0.55); background: rgba(247, 245, 240, 0.09); }
+    .diag-opt:active { transform: scale(0.988); }
+    .diag-opt:focus-visible, .diag-ghost:focus-visible, .diag-primary:focus-visible, .diag-secondary:focus-visible {
+      outline: 2px solid var(--dp-gold);
+      outline-offset: 2px;
+    }
+    .diag-opt .opt-score {
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--dp-muted);
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--dp-line);
+    }
+    .diag-opt.selected { border-color: var(--dp-accent); background: rgba(224, 122, 75, 0.22); color: #FFFFFF; }
+    .diag-opt.selected .opt-score { color: #FFE0CE; border-color: rgba(242, 155, 110, 0.55); }
+    .diag-opt:disabled { cursor: default; }
+    .diag-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; min-height: 44px; }
+    .diag-ghost {
+      min-height: 44px;
+      padding: 8px 12px;
+      margin-left: -6px;
+      border-radius: 10px;
+      color: var(--dp-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .diag-ghost:hover { color: var(--dp-text); background: var(--dp-fill); }
+    .diag-hint { font-size: 0.78rem; color: var(--dp-muted); text-align: right; word-break: keep-all; }
+
+    .diag-result { display: none; flex-direction: column; flex: 1; }
+    .diag-result.show { display: flex; }
+    .diag-result-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(242, 155, 110, 0.16);
+      border: 1px solid rgba(242, 155, 110, 0.42);
+      color: #FFD9C4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .diag-result-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.28rem, 2.4vw, 1.58rem);
+      font-weight: 700;
+      line-height: 1.36;
+      margin-bottom: 8px;
+      word-break: keep-all;
+      color: #FFFFFF;
+    }
+    .diag-result-desc {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--dp-muted);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .diag-bars {
+      display: grid;
+      gap: 11px;
+      padding: 15px 14px 16px;
+      border-radius: 14px;
+      background: rgba(247, 245, 240, 0.05);
+      border: 1px solid var(--dp-line);
+      margin-bottom: 18px;
+    }
+    .diag-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2px 8px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--dp-muted);
+      margin-bottom: 5px;
+    }
+    .diag-bar-head .name { min-width: 0; }
+    .diag-bar-row.top .diag-bar-head { color: #FFFFFF; font-weight: 700; }
+    .diag-bar-head .score { flex-shrink: 0; margin-left: auto; font-variant-numeric: tabular-nums; }
+    .diag-bar-track { height: 8px; border-radius: 999px; background: rgba(247, 245, 240, 0.13); overflow: hidden; }
+    .diag-bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: var(--dp-sage);
+      transition: width 0.55s cubic-bezier(0.22, 0.8, 0.3, 1);
+    }
+    .diag-bar-row.top .diag-bar-fill { background: linear-gradient(90deg, #E07A4B, var(--dp-gold)); }
+    .diag-top-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(224, 122, 75, 0.28);
+      color: #FFE0CE;
+      font-size: 0.68rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .diag-result-cta { margin-top: auto; display: grid; gap: 9px; }
+    .diag-result-note { font-size: 0.79rem; line-height: 1.55; color: var(--dp-muted); word-break: keep-all; }
+    .diag-primary {
+      width: 100%;
+      min-height: 50px;
+      padding: 13px 18px;
+      border-radius: 13px;
+      background: #B4572B;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.16s ease, transform 0.08s ease;
+    }
+    .diag-primary:hover { background: #C46233; }
+    .diag-primary:active { transform: scale(0.99); }
+    .diag-secondary {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: 13px;
+      border: 1.5px solid var(--dp-line);
+      background: transparent;
+      color: var(--dp-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .diag-secondary:hover { background: var(--dp-fill); }
+
+    .diag-prefill-note {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(196, 98, 51, 0.28);
+      color: var(--accent);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+    .diag-prefill-note.show { display: block; }
+    @keyframes diagFlash {
+      0% { box-shadow: 0 0 0 0 rgba(196, 98, 51, 0.5); }
+      100% { box-shadow: 0 0 0 16px rgba(196, 98, 51, 0); }
+    }
+    #inquiryForm.diag-flash { border-radius: 16px; animation: diagFlash 1.5s ease-out 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .diag-progress-fill, .diag-bar-fill, .diag-opt, .diag-primary { transition: none; }
+      #inquiryForm.diag-flash { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -1059,6 +1384,7 @@
       </a>
       <nav class="nav-links" aria-label="주요 메뉴">
         <a href="#programs">교육 프로그램</a>
+        <a href="#diagnosis">1분 자가진단</a>
         <a href="#vision">비전과 가치</a>
         <a href="#instructor">대표강사 소개</a>
         <a href="#process">컨설팅 과정</a>
@@ -1111,6 +1437,61 @@
           <p class="section-sub">조직의 실질적인 변화를 만드는 4대 핵심 교육 영역을 자세히 확인해 보세요.</p>
         </div>
         <div class="programs-grid" id="programsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Diagnosis (교육 니즈 자가진단) -->
+    <section id="diagnosis" class="section">
+      <div class="container">
+        <div class="diagnosis-box">
+          <div class="diagnosis-intro">
+            <div class="diagnosis-banner">
+              <img src="diagnosis-banner.png" alt="교육 담당자와 리더들이 팀 소통 지표 대시보드와 체크리스트를 함께 살펴보는 모습" loading="lazy">
+            </div>
+            <span class="diagnosis-eyebrow">⏱ 1분 자가진단</span>
+            <h2 class="section-title diagnosis-heading" id="diagnosisHeading">우리 팀에 지금 가장 필요한 교육은?</h2>
+            <p class="diagnosis-lead">교육 담당자·리더를 위한 5문항 체크입니다. 다섯 가지 교육 영역 가운데 우리 조직의 지금을 가볍게 점검하고, 꼭 맞는 1순위 과정을 추천받아 보세요.</p>
+            <div class="diagnosis-areas" aria-label="진단 영역 5가지">
+              <span class="diagnosis-area"><span class="n">1</span>조직소통·갈등관리</span>
+              <span class="diagnosis-area"><span class="n">2</span>스피치·설득 보고</span>
+              <span class="diagnosis-area"><span class="n">3</span>리더십·조직문화</span>
+              <span class="diagnosis-area"><span class="n">4</span>감정관리·번아웃 예방</span>
+              <span class="diagnosis-area"><span class="n">5</span>적극행정·문제해결</span>
+            </div>
+            <p class="diagnosis-meta">5문항 · 약 1분 · 결과 즉시 확인 · 진단 결과로 바로 강의 의뢰까지</p>
+          </div>
+
+          <div class="diag-panel" id="diagPanel">
+            <div class="diag-view" id="diagQuizView">
+              <div class="diag-progress-row">
+                <span id="diagStepText">문항 1 / 5</span>
+                <span id="diagPctText">20%</span>
+              </div>
+              <div class="diag-progress-track" id="diagProgressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-label="자가진단 진행률">
+                <div class="diag-progress-fill" id="diagProgressFill"></div>
+              </div>
+              <div class="diag-cat" id="diagCat"></div>
+              <h3 class="diag-q" id="diagQuestion" aria-live="polite"></h3>
+              <div class="diag-options" id="diagOptions" role="group" aria-labelledby="diagQuestion"></div>
+              <div class="diag-nav">
+                <button type="button" class="diag-ghost hidden" id="diagPrevBtn">← 이전 문항</button>
+                <span class="diag-hint" id="diagHint">답변을 누르면 다음 문항으로 이어집니다</span>
+              </div>
+            </div>
+
+            <div class="diag-view diag-result" id="diagResultView" aria-live="polite">
+              <span class="diag-result-badge">🏆 1순위 추천 과정</span>
+              <h3 class="diag-result-title" id="diagResultTitle"></h3>
+              <p class="diag-result-desc" id="diagResultDesc"></p>
+              <div class="diag-bars" id="diagBars" aria-label="영역별 점수"></div>
+              <div class="diag-result-cta">
+                <p class="diag-result-note">아래 버튼을 누르면 <b>강의 의뢰 폼</b>으로 이동하면서 추천 교육 분야와 이 진단 결과가 자동으로 입력됩니다.</p>
+                <button type="button" class="diag-primary" id="diagToInquiryBtn">이 진단 결과로 바로 강의 의뢰하기 →</button>
+                <button type="button" class="diag-secondary" id="diagRetryBtn">다시 진단하기</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1191,6 +1572,7 @@
           </div>
 
           <form id="inquiryForm">
+            <div id="diagPrefillNote" class="diag-prefill-note" role="status" aria-live="polite">✅ 자가진단 결과가 <b>관심 교육 분야</b>와 <b>요청사항</b> 칸에 자동으로 입력되었습니다. 내용을 확인하고 보내 주세요.</div>
             <div class="form-group">
               <label id="inquiryTopicsLabel">관심 교육 분야 (복수 선택 가능)</label>
               <div class="topic-chips" id="topicChips">
@@ -2663,6 +3045,258 @@
     renderAll();
     // 서버 DB 저장본을 불러와 반영한 뒤 다시 렌더링
     loadRemoteState().then(applied => { if (applied) renderAll(); });
+  </script>
+
+  <!-- 교육 니즈 1분 자가진단 -->
+  <script>
+  (function () {
+    const QUESTIONS = [
+      { key: "conflict", cat: "조직소통 · 갈등관리", short: "조직소통·갈등관리", title: "회의가 끝나도 부서·구성원마다 결론을 다르게 기억하거나, 이견이 겉으로 드러나지 않는 편인가요?" },
+      { key: "speech", cat: "스피치 · 설득 보고", short: "스피치·설득 보고", title: "보고서나 발표가 길어져서 '그래서 결론이 뭐냐'는 이야기를 자주 듣나요?" },
+      { key: "leadership", cat: "리더십 · 조직문화", short: "리더십·조직문화", title: "세대·직급 간 일하는 방식 차이로 팀장·실무자 모두 답답함을 느끼나요?" },
+      { key: "emotion", cat: "감정관리 · 번아웃 예방", short: "감정관리·번아웃 예방", title: "민원·고객 응대나 업무 압박 때문에 구성원들의 정서적 소진이 크게 느껴지나요?" },
+      { key: "active", cat: "적극행정 · 문제해결", short: "적극행정·문제해결", title: "규정이나 전례 때문에 새로운 시도를 망설이고 수동적으로 일하는 분위기가 있나요?" }
+    ];
+
+    const OPTIONS = [
+      { label: "전혀 그렇지 않다", score: 1 },
+      { label: "가끔 그렇다", score: 2 },
+      { label: "자주 그렇다", score: 3 },
+      { label: "매우 그렇다", score: 4 }
+    ];
+
+    const PROGRAMS = {
+      conflict: {
+        topic: "리더십과 조직문화",
+        name: "리더십과 조직문화 — 갈등관리 & 심리적 안전감 워크숍",
+        desc: "감정 싸움은 줄이고 일에 관한 건설적 토론을 끌어내는 실전 소통 훈련입니다. 회의 뒤 서로 다른 결론을 기억하던 팀을, 편하게 이견을 말하고 함께 결정하는 조직으로 바꿔 드립니다."
+      },
+      speech: {
+        topic: "스피치",
+        name: "전문성을 높이는 스피치 (프레젠테이션 스킬)",
+        desc: "첫 30초에 결론을 세우고 한 장으로 설득하는 보고·발표 구조화 과정입니다. 회의 시간을 줄이고 의사결정 속도를 높이는 실전 스피치 훈련입니다."
+      },
+      leadership: {
+        topic: "리더십과 조직문화",
+        name: "리더십과 조직문화",
+        desc: "지시·통제 대신 피드백과 합의로 움직이는 리더십과 세대 간 소통, 건강한 팀 문화를 설계하는 맞춤형 워크숍입니다."
+      },
+      emotion: {
+        topic: "감정관리",
+        name: "직무몰입을 위한 감정관리 솔루션",
+        desc: "직무 스트레스와 감정 노동을 다루고, 번아웃을 예방하며 일의 활력을 되찾는 회복 프로그램입니다. 민원·고객 응대가 많은 조직에 특히 호응도가 높습니다."
+      },
+      active: {
+        topic: "적극행정",
+        name: "마음의 변화를 만드는 적극행정",
+        desc: "전례와 규정의 벽을 넘어 실질적 대안을 찾는 공공·공기업 특화 교육입니다. 실제 우수사례 중심으로 내 일에 바로 적용할 수 있습니다."
+      }
+    };
+
+    let step = 0;
+    let locked = false;
+    let answers = {};
+
+    const quizView = document.getElementById("diagQuizView");
+    const resultView = document.getElementById("diagResultView");
+    if (!quizView || !resultView) return;
+
+    const stepText = document.getElementById("diagStepText");
+    const pctText = document.getElementById("diagPctText");
+    const progressTrack = document.getElementById("diagProgressTrack");
+    const progressFill = document.getElementById("diagProgressFill");
+    const catEl = document.getElementById("diagCat");
+    const questionEl = document.getElementById("diagQuestion");
+    const optionsEl = document.getElementById("diagOptions");
+    const prevBtn = document.getElementById("diagPrevBtn");
+    const hintEl = document.getElementById("diagHint");
+    const resultTitle = document.getElementById("diagResultTitle");
+    const resultDesc = document.getElementById("diagResultDesc");
+    const barsEl = document.getElementById("diagBars");
+    const toInquiryBtn = document.getElementById("diagToInquiryBtn");
+    const retryBtn = document.getElementById("diagRetryBtn");
+
+    function renderStep() {
+      const q = QUESTIONS[step];
+      const pct = Math.round(((step + 1) / QUESTIONS.length) * 100);
+      stepText.textContent = `문항 ${step + 1} / ${QUESTIONS.length}`;
+      pctText.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      progressTrack.setAttribute("aria-valuenow", String(pct));
+      catEl.textContent = q.cat;
+      questionEl.textContent = q.title;
+      prevBtn.classList.toggle("hidden", step === 0);
+      hintEl.textContent = step === QUESTIONS.length - 1
+        ? "답변을 누르면 바로 진단 결과를 확인합니다"
+        : "답변을 누르면 다음 문항으로 이어집니다";
+
+      optionsEl.innerHTML = "";
+      OPTIONS.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const selected = answers[q.key] === opt.score;
+        btn.className = "diag-opt" + (selected ? " selected" : "");
+        btn.setAttribute("aria-pressed", selected ? "true" : "false");
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = opt.label;
+        const scoreSpan = document.createElement("span");
+        scoreSpan.className = "opt-score";
+        scoreSpan.textContent = opt.score + "점";
+        btn.append(labelSpan, scoreSpan);
+        btn.addEventListener("click", () => selectOption(q.key, opt.score, btn));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(key, score, btn) {
+      if (locked) return;
+      answers[key] = score;
+      locked = true;
+      Array.from(optionsEl.querySelectorAll(".diag-opt")).forEach(b => {
+        const isSel = b === btn;
+        b.classList.toggle("selected", isSel);
+        b.setAttribute("aria-pressed", isSel ? "true" : "false");
+        b.disabled = true;
+      });
+      window.setTimeout(() => {
+        locked = false;
+        if (step < QUESTIONS.length - 1) {
+          step += 1;
+          renderStep();
+        } else {
+          showResult();
+        }
+      }, 230);
+    }
+
+    function computeResult() {
+      let topKey = QUESTIONS[0].key;
+      let topScore = -1;
+      QUESTIONS.forEach(q => {
+        const s = answers[q.key] || 0;
+        if (s > topScore) { topScore = s; topKey = q.key; }
+      });
+      return { topKey, topScore, program: PROGRAMS[topKey] };
+    }
+
+    function showResult() {
+      const res = computeResult();
+      resultTitle.textContent = res.program.name;
+      resultDesc.textContent = res.program.desc;
+
+      barsEl.innerHTML = "";
+      const ranked = QUESTIONS.slice().sort((a, b) => (answers[b.key] || 0) - (answers[a.key] || 0));
+      ranked.forEach(q => {
+        const s = answers[q.key] || 1;
+        const pct = Math.round((s / 4) * 100);
+        const isTop = q.key === res.topKey;
+        const row = document.createElement("div");
+        row.className = "diag-bar-row" + (isTop ? " top" : "");
+        const head = document.createElement("div");
+        head.className = "diag-bar-head";
+        const name = document.createElement("span");
+        name.className = "name";
+        name.textContent = q.short;
+        if (isTop) {
+          const tag = document.createElement("span");
+          tag.className = "diag-top-tag";
+          tag.textContent = "1순위";
+          name.appendChild(tag);
+        }
+        const score = document.createElement("span");
+        score.className = "score";
+        score.textContent = `${s} / 4`;
+        head.append(name, score);
+        const track = document.createElement("div");
+        track.className = "diag-bar-track";
+        const fill = document.createElement("div");
+        fill.className = "diag-bar-fill";
+        track.appendChild(fill);
+        row.append(head, track);
+        barsEl.appendChild(row);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => { fill.style.width = pct + "%"; });
+        });
+      });
+
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+      resultView.classList.remove("show");
+      void resultView.offsetWidth;
+      resultView.classList.add("show");
+    }
+
+    function restart() {
+      step = 0;
+      locked = false;
+      answers = {};
+      resultView.classList.add("hidden");
+      resultView.classList.remove("show");
+      quizView.classList.remove("hidden");
+      renderStep();
+    }
+
+    function buildSummary() {
+      const res = computeResult();
+      const scores = QUESTIONS.map(q => `${q.short} ${answers[q.key]}점`).join(", ");
+      return `[자가진단 결과] 1순위 추천: ${res.program.name} / 영역별 점수(${scores})`;
+    }
+
+    function applyToInquiry() {
+      const res = computeResult();
+      const topic = res.program.topic;
+      const chips = Array.from(document.querySelectorAll("#topicChips .topic-chip"));
+      let matched = false;
+      chips.forEach(chip => {
+        const t = chip.dataset.topic || "";
+        const on = t === topic || t.includes(topic) || topic.includes(t);
+        chip.classList.toggle("active", on);
+        if (on) matched = true;
+      });
+      const memo = document.getElementById("memo");
+      if (memo) {
+        const summary = buildSummary();
+        const current = (memo.value || "").trim();
+        if (!current || current.startsWith("[자가진단 결과]")) {
+          memo.value = summary;
+        } else if (!current.includes(summary)) {
+          memo.value = summary + "\n\n" + current;
+        }
+        memo.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      try {
+        if (typeof window.saveInquiryDraft === "function") window.saveInquiryDraft();
+      } catch (e) {}
+      const note = document.getElementById("diagPrefillNote");
+      if (note) note.classList.add("show");
+      const form = document.getElementById("inquiryForm");
+      if (form) {
+        form.classList.remove("diag-flash");
+        void form.offsetWidth;
+        form.classList.add("diag-flash");
+      }
+      return { topic, matched };
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (locked || step === 0) return;
+      step -= 1;
+      renderStep();
+    });
+
+    retryBtn.addEventListener("click", restart);
+
+    toInquiryBtn.addEventListener("click", () => {
+      applyToInquiry();
+      const contact = document.getElementById("contact");
+      if (!contact) return;
+      const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const top = contact.getBoundingClientRect().top + window.pageYOffset - 70;
+      window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? "auto" : "smooth" });
+    });
+
+    renderStep();
+  })();
   </script>
 </body>
 </html>
