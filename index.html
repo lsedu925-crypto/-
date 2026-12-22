@@ -1038,102 +1038,61 @@
     .contact-info-label { color: var(--ink); font-weight: 700; }
     .contact-phone-link { color: var(--accent); font-weight: 700; }
 
-    /* ── 1분 우리 조직 맞춤 교육 진단 (강사 캐릭터 안내 → 전용 진단 툴) ───── */
-    #diagnosis { scroll-margin-top: 72px; }
-    .diagnosis-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: var(--shadow);
+    /* ── 1분 우리 조직 맞춤 교육 진단 (아담한 강사 캐릭터 인라인 밴드 → 전용 진단 툴) ── */
+    #diagnosis { scroll-margin-top: 72px; padding: 30px 0; }
+    .diag-band {
       display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas:
+        "char bubble"
+        "btn btn";
       align-items: center;
+      gap: 12px 10px;
+      max-width: 720px;
+      margin: 0 auto;
     }
-    @media (min-width: 860px) {
-      .diagnosis-box { padding: 24px; grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr); gap: 34px; }
+    @media (min-width: 760px) {
+      #diagnosis { padding: 36px 0; }
+      .diag-band {
+        grid-template-columns: auto auto;
+        grid-template-areas:
+          "char bubble"
+          "char btn";
+        gap: 10px 18px;
+        justify-content: center;
+        justify-items: start;
+      }
     }
 
-    /* 강사 캐릭터 안내 배너 (버튼) */
-    .diag-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      width: 100%;
-      min-height: 0;
-      padding: 14px 8px 0;
-      border-radius: 20px;
-      border: 1px solid rgba(19, 34, 56, 0.08);
-      background:
-        radial-gradient(circle at 84% 10%, rgba(224, 184, 107, 0.24), transparent 44%),
-        linear-gradient(165deg, #FBF3E7 0%, #EEF3EC 58%, #E2ECE5 100%);
-      overflow: hidden;
+    /* 아담한 강사 캐릭터 (배경 박스 없이 투명 배경 위에 서서 손짓) */
+    .diag-char-btn {
+      grid-area: char;
+      display: block;
+      justify-self: center;
+      align-self: center;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border: none;
+      border-radius: 14px;
+      line-height: 0;
       cursor: pointer;
-      text-align: left;
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.18s ease;
-      box-shadow: 0 10px 26px rgba(19, 34, 56, 0.08);
+      transition: transform 0.18s ease;
     }
-    @media (min-width: 860px) { .diag-stage { min-height: 392px; padding: 18px 8px 0; } }
-    .diag-stage:hover { border-color: rgba(196, 98, 51, 0.42); box-shadow: 0 16px 34px rgba(19, 34, 56, 0.14); transform: translateY(-2px); }
-    .diag-stage:active { transform: translateY(0); }
-    .diag-stage:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-
-    .diag-bubble {
-      position: relative;
-      align-self: flex-start;
-      z-index: 2;
+    .diag-char-btn:hover { transform: translateY(-2px); }
+    .diag-char-btn:active { transform: translateY(0); }
+    .diag-char-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .diag-char {
       display: block;
-      max-width: 92%;
-      margin: 0 0 -12px 4px;
-      padding: 10px 14px 11px;
-      border-radius: 16px;
-      background: #FFFFFF;
-      border: 1px solid rgba(19, 34, 56, 0.08);
-      box-shadow: 0 10px 24px rgba(19, 34, 56, 0.14);
-      color: #132238;
-      line-height: 1.45;
-      word-break: keep-all;
-      animation: diagBubbleFloat 3.8s ease-in-out infinite;
-      transition: box-shadow 0.2s ease;
+      height: 128px;
+      width: auto;
+      pointer-events: none;
+      filter: drop-shadow(0 5px 8px rgba(19, 34, 56, 0.10));
+      animation: diagCharFloat 5.2s ease-in-out infinite;
     }
-    .diag-bubble::after {
-      content: "";
-      position: absolute;
-      left: 38px;
-      bottom: -7px;
-      width: 13px;
-      height: 13px;
-      background: #FFFFFF;
-      border-right: 1px solid rgba(19, 34, 56, 0.08);
-      border-bottom: 1px solid rgba(19, 34, 56, 0.08);
-      transform: rotate(45deg);
-      border-bottom-right-radius: 3px;
+    @media (prefers-color-scheme: dark) {
+      .diag-char { filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.45)); }
     }
-    .diag-stage:hover .diag-bubble { box-shadow: 0 14px 28px rgba(19, 34, 56, 0.2); }
-    .diag-bubble-kicker {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #B4572B;
-      margin-bottom: 2px;
-    }
-    .diag-bubble-text {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    @media (min-width: 860px) {
-      .diag-bubble { max-width: 88%; padding: 12px 15px 13px; }
-      .diag-bubble-text { font-size: 0.9rem; }
-    }
-
-    .diag-char { display: block; width: min(100%, 292px); height: auto; margin-top: auto; pointer-events: none; animation: diagCharFloat 5.2s ease-in-out infinite; }
-    @media (min-width: 860px) { .diag-char { width: min(100%, 326px); } }
     .diag-char-arm {
       transform-origin: 114px 224px;
       transform-box: view-box;
@@ -1154,108 +1113,76 @@
     }
     @keyframes diagBubbleFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(-3px); }
     }
     @keyframes diagCharFloat {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
+      50% { transform: translateY(-2.5px); }
     }
 
-    /* 안내 문구 + 진단 툴 진입 CTA */
-    .diagnosis-content { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 2px 6px 6px; }
-    @media (min-width: 860px) { .diagnosis-content { padding: 6px 8px 6px 0; } }
-    .diag-tool-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: #132238;
-      color: #F7F5F0;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-    .diag-tool-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #E0B86B;
-      box-shadow: 0 0 0 3px rgba(224, 184, 107, 0.26);
-      flex-shrink: 0;
-    }
-    @media (prefers-color-scheme: dark) {
-      .diag-tool-badge { background: #E07A4B; color: #0F1722; }
-      .diag-tool-dot { background: #0F1722; box-shadow: none; }
-    }
-    .diagnosis-heading {
-      font-size: clamp(1.4rem, 2.7vw, 1.95rem);
-      line-height: 1.3;
-      margin-bottom: 10px;
-      word-break: keep-all;
-    }
-    .diagnosis-lead {
-      color: var(--ink-muted);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 16px;
-      word-break: keep-all;
-    }
-    .diagnosis-areas { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .diagnosis-area {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px 5px 6px;
-      border-radius: 999px;
+    /* 한 줄 말풍선 + 시작 버튼 */
+    .diag-bubble {
+      grid-area: bubble;
+      position: relative;
+      justify-self: start;
+      align-self: center;
+      margin: 0;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--ink-muted);
-      font-size: 0.79rem;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-    .diagnosis-area .n {
-      display: inline-grid;
-      place-items: center;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: #F7F5F0;
-      font-size: 0.68rem;
+      box-shadow: 0 8px 20px rgba(19, 34, 56, 0.08);
+      color: var(--ink);
+      font-size: 0.88rem;
       font-weight: 700;
-      flex-shrink: 0;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      word-break: keep-all;
+      animation: diagBubbleFloat 3.8s ease-in-out infinite;
     }
-    @media (prefers-color-scheme: dark) {
-      .diagnosis-area .n { background: var(--accent); color: #0F1722; }
+    .diag-bubble::after {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 50%;
+      width: 11px;
+      height: 11px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-bottom-left-radius: 2px;
+      transform: translateY(-50%) rotate(45deg);
     }
-    .diagnosis-meta { font-size: 0.8rem; color: var(--ink-muted); word-break: keep-all; margin-bottom: 18px; }
+    @media (min-width: 760px) {
+      .diag-bubble { font-size: 0.98rem; padding: 11px 16px; }
+    }
+
     .diag-open-btn {
+      grid-area: btn;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      max-width: 430px;
-      min-height: 54px;
-      padding: 14px 18px;
+      min-height: 50px;
+      padding: 12px 16px;
       border-radius: 14px;
       background: linear-gradient(135deg, #C46233 0%, #A94E25 100%);
       color: #FFFFFF;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.35;
       word-break: keep-all;
-      box-shadow: 0 12px 24px rgba(196, 98, 51, 0.32);
+      box-shadow: 0 10px 22px rgba(196, 98, 51, 0.28);
       transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.16s ease;
     }
-    @media (max-width: 420px) { .diag-open-btn { font-size: 0.95rem; padding: 13px 12px; } }
+    @media (min-width: 760px) {
+      .diag-open-btn { width: auto; justify-self: start; padding: 13px 22px; font-size: 0.98rem; }
+    }
+    @media (max-width: 380px) { .diag-open-btn { font-size: 0.9rem; padding: 12px 12px; } }
     .diag-open-btn .arrow { display: inline-block; transition: transform 0.16s ease; }
-    .diag-open-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(196, 98, 51, 0.38); filter: brightness(1.04); }
+    .diag-open-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(196, 98, 51, 0.34); filter: brightness(1.04); }
     .diag-open-btn:hover .arrow { transform: translateX(3px); }
     .diag-open-btn:active { transform: translateY(0); }
     .diag-open-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
@@ -1586,7 +1513,7 @@
     @media (prefers-reduced-motion: reduce) {
       .diag-char-arm, .diag-wave-mark, .diag-bubble, .diag-char { animation: none; }
       .diag-char-arm { transform: rotate(4deg); }
-      .diag-progress-fill, .diag-bar-fill, .diag-opt, .diag-primary, .diag-stage, .diag-open-btn, .diag-modal, .diag-modal-dialog, .diag-bubble, .diag-open-btn .arrow { transition: none; }
+      .diag-progress-fill, .diag-bar-fill, .diag-opt, .diag-primary, .diag-char-btn, .diag-open-btn, .diag-modal, .diag-modal-dialog, .diag-bubble, .diag-open-btn .arrow { transition: none; }
       #inquiryForm.diag-flash { animation: none; }
     }
   </style>
@@ -1667,145 +1594,113 @@
       </div>
     </section>
 
-    <!-- 1분 우리 조직 맞춤 교육 진단 (강사 캐릭터 안내 → 전용 진단 툴) -->
-    <section id="diagnosis" class="section">
+    <!-- 1분 우리 조직 맞춤 교육 진단 (아담한 강사 캐릭터 인라인 밴드 → 전용 진단 툴) -->
+    <section id="diagnosis" class="section" aria-label="1분 우리 조직 맞춤 교육 진단">
       <div class="container">
-        <div class="diagnosis-box">
-          <button type="button" class="diag-stage" data-diag-open aria-label="1분 우리 조직 맞춤 교육 진단 시작하기 — 우리 조직에 지금 딱 맞는 교육이 궁금하시다면 클릭해 보세요">
-            <span class="diag-bubble" aria-hidden="true">
-              <span class="diag-bubble-kicker">👋 잠깐, 1분만요!</span>
-              <span class="diag-bubble-text">우리 조직에 지금 딱 맞는 교육이 궁금하시다면 클릭해 보세요!</span>
-            </span>
+        <div class="diag-band">
+          <button type="button" class="diag-char-btn" data-diag-open aria-label="1분 우리 조직 맞춤 교육 진단 시작하기 — 강사 캐릭터를 누르면 진단이 열립니다">
             <svg class="diag-char" viewBox="0 0 360 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="diagArch" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#F8EFE2"/>
-                  <stop offset="1" stop-color="#E7EFE7"/>
-                </linearGradient>
-                <linearGradient id="diagJacket" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#223E61"/>
-                  <stop offset="1" stop-color="#162C46"/>
-                </linearGradient>
-              </defs>
+                <defs>
+                  <linearGradient id="diagJacket" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#223E61"/>
+                    <stop offset="1" stop-color="#162C46"/>
+                  </linearGradient>
+                </defs>
 
-              <!-- decorative arch -->
-              <path d="M70 400 V196 A110 110 0 0 1 290 196 V400 Z" fill="url(#diagArch)"/>
-              <path d="M70 400 V196 A110 110 0 0 1 290 196 V400" fill="none" stroke="#132238" stroke-opacity="0.07" stroke-width="1.5"/>
+                <!-- ground shadow -->
+                <ellipse cx="184" cy="394" rx="122" ry="9" fill="#132238" opacity="0.08"/>
 
-              <!-- decorative sparkles -->
-              <circle cx="52" cy="126" r="6" fill="#E7B98E"/>
-              <circle cx="318" cy="168" r="4.5" fill="#9DBBA6"/>
-              <circle cx="300" cy="286" r="3" fill="#E7B98E"/>
-              <path d="M306 72 l3.2 8.2 8.2 3.2 -8.2 3.2 -3.2 8.2 -3.2 -8.2 -8.2 -3.2 8.2 -3.2z" fill="#E0B86B"/>
-              <path d="M46 258 l2.4 6.2 6.2 2.4 -6.2 2.4 -2.4 6.2 -2.4 -6.2 -6.2 -2.4 6.2 -2.4z" fill="#9DBBA6" opacity="0.9"/>
+                <!-- hair back -->
+                <path d="M180 42 C136 42 114 74 117 118 C118 142 126 163 137 177 C146 188 159 188 162 173 L198 173 C201 188 214 188 223 177 C234 163 242 142 243 118 C246 74 224 42 180 42 Z" fill="#3A2A27"/>
 
-              <!-- ground shadow -->
-              <ellipse cx="184" cy="394" rx="122" ry="9" fill="#132238" opacity="0.08"/>
+                <!-- neck -->
+                <path d="M165 144 H195 V174 C195 183 188 188 180 188 C172 188 165 183 165 174 Z" fill="#EFC3A8"/>
+                <path d="M165 148 Q180 160 195 148 V158 Q180 168 165 158 Z" fill="#DFA98D" opacity="0.75"/>
 
-              <!-- hair back -->
-              <path d="M180 42 C136 42 114 74 117 118 C118 142 126 163 137 177 C146 188 159 188 162 173 L198 173 C201 188 214 188 223 177 C234 163 242 142 243 118 C246 74 224 42 180 42 Z" fill="#3A2A27"/>
+                <!-- jacket torso -->
+                <path d="M180 236 L138 200 C120 191 103 201 99 220 L82 400 L278 400 L261 220 C257 201 240 191 222 200 Z" fill="url(#diagJacket)"/>
 
-              <!-- neck -->
-              <path d="M165 144 H195 V174 C195 183 188 188 180 188 C172 188 165 183 165 174 Z" fill="#EFC3A8"/>
-              <path d="M165 148 Q180 160 195 148 V158 Q180 168 165 158 Z" fill="#DFA98D" opacity="0.75"/>
+                <!-- shirt V -->
+                <path d="M154 172 L206 172 L180 262 Z" fill="#F8F2E4"/>
+                <path d="M154 172 L206 172 L180 262 Z" fill="none" stroke="#DDD2BC" stroke-width="1.4"/>
 
-              <!-- jacket torso -->
-              <path d="M180 236 L138 200 C120 191 103 201 99 220 L82 400 L278 400 L261 220 C257 201 240 191 222 200 Z" fill="url(#diagJacket)"/>
+                <!-- shirt collar -->
+                <path d="M152 170 L173 164 L179 190 L158 184 Z" fill="#FBF7EE"/>
+                <path d="M208 170 L187 164 L181 190 L202 184 Z" fill="#FBF7EE"/>
 
-              <!-- shirt V -->
-              <path d="M154 172 L206 172 L180 262 Z" fill="#F8F2E4"/>
-              <path d="M154 172 L206 172 L180 262 Z" fill="none" stroke="#DDD2BC" stroke-width="1.4"/>
+                <!-- lapels -->
+                <path d="M152 170 L118 198 L134 213 L180 276 Z" fill="#27486E"/>
+                <path d="M208 170 L242 198 L226 213 L180 276 Z" fill="#27486E"/>
+                <path d="M152 170 L118 198 L124 204 L158 178 Z" fill="#345A85" opacity="0.65"/>
+                <path d="M208 170 L242 198 L236 204 L202 178 Z" fill="#345A85" opacity="0.65"/>
 
-              <!-- shirt collar -->
-              <path d="M152 170 L173 164 L179 190 L158 184 Z" fill="#FBF7EE"/>
-              <path d="M208 170 L187 164 L181 190 L202 184 Z" fill="#FBF7EE"/>
+                <!-- center seam & buttons -->
+                <path d="M180 278 L180 400" stroke="#0E2035" stroke-width="1.6" opacity="0.55"/>
+                <circle cx="180" cy="296" r="4.2" fill="#C9A15B"/>
+                <circle cx="180" cy="336" r="4.2" fill="#C9A15B"/>
+                <circle cx="178.6" cy="294.6" r="1.3" fill="#F2DDB0" opacity="0.8"/>
+                <circle cx="178.6" cy="334.6" r="1.3" fill="#F2DDB0" opacity="0.8"/>
 
-              <!-- lapels -->
-              <path d="M152 170 L118 198 L134 213 L180 276 Z" fill="#27486E"/>
-              <path d="M208 170 L242 198 L226 213 L180 276 Z" fill="#27486E"/>
-              <path d="M152 170 L118 198 L124 204 L158 178 Z" fill="#345A85" opacity="0.65"/>
-              <path d="M208 170 L242 198 L236 204 L202 178 Z" fill="#345A85" opacity="0.65"/>
+                <!-- name badge -->
+                <rect x="204" y="246" width="30" height="15" rx="3.5" fill="#F8F2E4"/>
+                <rect x="204" y="246" width="7" height="15" rx="3.5" fill="#C46233"/>
+                <rect x="215" y="250" width="14" height="2.4" rx="1.2" fill="#132238" opacity="0.55"/>
+                <rect x="215" y="254.6" width="10" height="2.4" rx="1.2" fill="#132238" opacity="0.3"/>
 
-              <!-- center seam & buttons -->
-              <path d="M180 278 L180 400" stroke="#0E2035" stroke-width="1.6" opacity="0.55"/>
-              <circle cx="180" cy="296" r="4.2" fill="#C9A15B"/>
-              <circle cx="180" cy="336" r="4.2" fill="#C9A15B"/>
-              <circle cx="178.6" cy="294.6" r="1.3" fill="#F2DDB0" opacity="0.8"/>
-              <circle cx="178.6" cy="334.6" r="1.3" fill="#F2DDB0" opacity="0.8"/>
+                <!-- static arm (viewer right) -->
+                <path d="M244 232 L266 318 L272 400" fill="none" stroke="#162C46" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M238 214 C258 238 264 292 266 400" fill="none" stroke="#0E2035" stroke-width="1.6" opacity="0.5"/>
 
-              <!-- name badge -->
-              <rect x="204" y="246" width="30" height="15" rx="3.5" fill="#F8F2E4"/>
-              <rect x="204" y="246" width="7" height="15" rx="3.5" fill="#C46233"/>
-              <rect x="215" y="250" width="14" height="2.4" rx="1.2" fill="#132238" opacity="0.55"/>
-              <rect x="215" y="254.6" width="10" height="2.4" rx="1.2" fill="#132238" opacity="0.3"/>
+                <!-- head -->
+                <ellipse cx="133" cy="120" rx="7" ry="11" fill="#F0C6AB"/>
+                <ellipse cx="227" cy="120" rx="7" ry="11" fill="#F0C6AB"/>
+                <circle cx="228" cy="132" r="2.4" fill="#C9A15B"/>
 
-              <!-- static arm (viewer right) -->
-              <path d="M244 232 L266 318 L272 400" fill="none" stroke="#162C46" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M238 214 C258 238 264 292 266 400" fill="none" stroke="#0E2035" stroke-width="1.6" opacity="0.5"/>
+                <path d="M180 58 C150 58 134 80 134 112 C134 141 152 164 180 167 C208 164 226 141 226 112 C226 80 210 58 180 58 Z" fill="#F6D8C3"/>
+                <ellipse cx="150" cy="134" rx="8.5" ry="4.6" fill="#F0A994" opacity="0.55"/>
+                <ellipse cx="210" cy="134" rx="8.5" ry="4.6" fill="#F0A994" opacity="0.55"/>
 
-              <!-- head -->
-              <ellipse cx="133" cy="120" rx="7" ry="11" fill="#F0C6AB"/>
-              <ellipse cx="227" cy="120" rx="7" ry="11" fill="#F0C6AB"/>
-              <circle cx="228" cy="132" r="2.4" fill="#C9A15B"/>
+                <!-- hair front -->
+                <path d="M180 42 C140 42 117 72 120 114 C121 124 126 133 133 138 C131 113 139 93 153 83 C168 92 194 94 209 83 C222 93 229 113 227 138 C234 133 239 124 240 114 C243 72 220 42 180 42 Z" fill="#3A2A27"/>
+                <path d="M168 56 C190 57 210 69 218 90 C204 80 190 78 174 82 C164 85 154 91 148 100 C150 77 156 64 168 56 Z" fill="#3A2A27"/>
+                <path d="M136 76 C150 56 172 48 190 51" fill="none" stroke="#6B4C40" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
 
-              <path d="M180 58 C150 58 134 80 134 112 C134 141 152 164 180 167 C208 164 226 141 226 112 C226 80 210 58 180 58 Z" fill="#F6D8C3"/>
-              <ellipse cx="150" cy="134" rx="8.5" ry="4.6" fill="#F0A994" opacity="0.55"/>
-              <ellipse cx="210" cy="134" rx="8.5" ry="4.6" fill="#F0A994" opacity="0.55"/>
+                <!-- face details -->
+                <path d="M154 103 Q164 98 174 102" fill="none" stroke="#4A342D" stroke-width="3" stroke-linecap="round"/>
+                <path d="M186 102 Q196 98 206 103" fill="none" stroke="#4A342D" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="162" cy="118" rx="5.2" ry="6.4" fill="#2E2320"/>
+                <ellipse cx="198" cy="118" rx="5.2" ry="6.4" fill="#2E2320"/>
+                <circle cx="163.6" cy="115.4" r="1.8" fill="#FFFFFF"/>
+                <circle cx="199.6" cy="115.4" r="1.8" fill="#FFFFFF"/>
+                <path d="M180 124 Q177 132 182 134" fill="none" stroke="#DDA98F" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M168 143 Q180 152 192 143" fill="none" stroke="#B95F52" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M171 144 Q180 150 189 144 Q180 153 171 144 Z" fill="#C76A5D" opacity="0.55"/>
 
-              <!-- hair front -->
-              <path d="M180 42 C140 42 117 72 120 114 C121 124 126 133 133 138 C131 113 139 93 153 83 C168 92 194 94 209 83 C222 93 229 113 227 138 C234 133 239 124 240 114 C243 72 220 42 180 42 Z" fill="#3A2A27"/>
-              <path d="M168 56 C190 57 210 69 218 90 C204 80 190 78 174 82 C164 85 154 91 148 100 C150 77 156 64 168 56 Z" fill="#3A2A27"/>
-              <path d="M136 76 C150 56 172 48 190 51" fill="none" stroke="#6B4C40" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+                <!-- waving arm -->
+                <g class="diag-char-arm">
+                  <path d="M112 224 L72 254" fill="none" stroke="url(#diagJacket)" stroke-width="34" stroke-linecap="round"/>
+                  <path d="M72 254 L58 152" fill="none" stroke="url(#diagJacket)" stroke-width="28" stroke-linecap="round"/>
+                  <!-- cuff -->
+                  <path d="M44 146 L72 148" stroke="#F8F2E4" stroke-width="9" stroke-linecap="round"/>
+                  <!-- hand -->
+                  <ellipse cx="58" cy="121" rx="16" ry="17" fill="#F6D8C3"/>
+                  <path d="M46 112 L41 86" stroke="#F6D8C3" stroke-width="8.5" stroke-linecap="round"/>
+                  <path d="M53 108 L51 78" stroke="#F6D8C3" stroke-width="8.8" stroke-linecap="round"/>
+                  <path d="M61 108 L62 79" stroke="#F6D8C3" stroke-width="8.8" stroke-linecap="round"/>
+                  <path d="M68 112 L74 89" stroke="#F6D8C3" stroke-width="8.4" stroke-linecap="round"/>
+                  <path d="M71 128 Q83 127 83 115" fill="none" stroke="#F6D8C3" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M50 120 Q58 114 66 120" fill="none" stroke="#E8B79D" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+                </g>
 
-              <!-- face details -->
-              <path d="M154 103 Q164 98 174 102" fill="none" stroke="#4A342D" stroke-width="3" stroke-linecap="round"/>
-              <path d="M186 102 Q196 98 206 103" fill="none" stroke="#4A342D" stroke-width="3" stroke-linecap="round"/>
-              <ellipse cx="162" cy="118" rx="5.2" ry="6.4" fill="#2E2320"/>
-              <ellipse cx="198" cy="118" rx="5.2" ry="6.4" fill="#2E2320"/>
-              <circle cx="163.6" cy="115.4" r="1.8" fill="#FFFFFF"/>
-              <circle cx="199.6" cy="115.4" r="1.8" fill="#FFFFFF"/>
-              <path d="M180 124 Q177 132 182 134" fill="none" stroke="#DDA98F" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M168 143 Q180 152 192 143" fill="none" stroke="#B95F52" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M171 144 Q180 150 189 144 Q180 153 171 144 Z" fill="#C76A5D" opacity="0.55"/>
-
-              <!-- waving arm -->
-              <g class="diag-char-arm">
-                <path d="M112 224 L72 254" fill="none" stroke="url(#diagJacket)" stroke-width="34" stroke-linecap="round"/>
-                <path d="M72 254 L58 152" fill="none" stroke="url(#diagJacket)" stroke-width="28" stroke-linecap="round"/>
-                <!-- cuff -->
-                <path d="M44 146 L72 148" stroke="#F8F2E4" stroke-width="9" stroke-linecap="round"/>
-                <!-- hand -->
-                <ellipse cx="58" cy="121" rx="16" ry="17" fill="#F6D8C3"/>
-                <path d="M46 112 L41 86" stroke="#F6D8C3" stroke-width="8.5" stroke-linecap="round"/>
-                <path d="M53 108 L51 78" stroke="#F6D8C3" stroke-width="8.8" stroke-linecap="round"/>
-                <path d="M61 108 L62 79" stroke="#F6D8C3" stroke-width="8.8" stroke-linecap="round"/>
-                <path d="M68 112 L74 89" stroke="#F6D8C3" stroke-width="8.4" stroke-linecap="round"/>
-                <path d="M71 128 Q83 127 83 115" fill="none" stroke="#F6D8C3" stroke-width="9" stroke-linecap="round"/>
-                <path d="M50 120 Q58 114 66 120" fill="none" stroke="#E8B79D" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
-              </g>
-
-              <!-- wave motion marks -->
-              <g class="diag-wave-mark" fill="none" stroke="#C46233" stroke-width="3" stroke-linecap="round">
-                <path d="M26 92 Q19 108 26 124"/>
-                <path d="M14 84 Q5 108 14 132"/>
-              </g>
+                <!-- wave motion marks -->
+                <g class="diag-wave-mark" fill="none" stroke="#C46233" stroke-width="3" stroke-linecap="round">
+                  <path d="M26 92 Q19 108 26 124"/>
+                  <path d="M14 84 Q5 108 14 132"/>
+                </g>
             </svg>
           </button>
-
-          <div class="diagnosis-content">
-            <span class="diag-tool-badge"><span class="diag-tool-dot" aria-hidden="true"></span>DIAGNOSTIC TOOL</span>
-            <h2 class="section-title diagnosis-heading" id="diagnosisHeading">1분 우리 조직 맞춤 교육 진단</h2>
-            <p class="diagnosis-lead">교육 담당자·리더를 위한 5문항 체크입니다. 다섯 가지 교육 영역 가운데 우리 조직의 지금을 가볍게 점검하고, 꼭 맞는 1순위 과정을 추천받아 보세요.</p>
-            <div class="diagnosis-areas" aria-label="진단 영역 5가지">
-              <span class="diagnosis-area"><span class="n">1</span>조직소통·갈등관리</span>
-              <span class="diagnosis-area"><span class="n">2</span>스피치·설득 보고</span>
-              <span class="diagnosis-area"><span class="n">3</span>리더십·조직문화</span>
-              <span class="diagnosis-area"><span class="n">4</span>감정관리·번아웃 예방</span>
-              <span class="diagnosis-area"><span class="n">5</span>적극행정·문제해결</span>
-            </div>
-            <p class="diagnosis-meta">5문항 · 약 1분 · 결과 즉시 확인 · 진단 결과로 바로 강의 의뢰까지</p>
-            <button type="button" class="diag-open-btn" id="diagOpenBtn" data-diag-open>1분 맞춤 교육 진단 시작하기 <span class="arrow" aria-hidden="true">→</span></button>
-          </div>
+          <p class="diag-bubble">우리 조직에 지금 딱 맞는 교육이 궁금하시다면?</p>
+          <button type="button" class="diag-open-btn" id="diagOpenBtn" data-diag-open>1분 맞춤 교육 진단 시작하기 <span class="arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
