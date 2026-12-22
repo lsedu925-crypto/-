@@ -3676,7 +3676,8 @@
       if (memo) {
         const summary = buildSummary();
         const current = (memo.value || "").trim();
-        if (!current || current.startsWith(RESULT_PREFIX)) {
+        const isPreviousSummary = current.startsWith("[") && current.includes("진단 결과]") && current.includes("1순위 추천:");
+        if (!current || current.startsWith(RESULT_PREFIX) || isPreviousSummary) {
           memo.value = summary;
         } else if (!current.includes(summary)) {
           memo.value = summary + "\n\n" + current;
