@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>함께성장컨설팅</title>
   <meta name="description" content="함께성장컨설팅(대표 이승은) | 기업·공공기관 대상 적극행정, 스피치, 리더십과 조직문화, 감정관리 전문 교육·컨설팅">
-  <meta name="keywords" content="함께성장컨설팅, 이승은, 적극행정, 스피치, 리더십, 조직문화, 감정관리, 기업교육, 공공기관교육, 인사혁신처 적극행정 전담강사">
+  <meta name="keywords" content="함께성장컨설팅, 이승은, 적극행정, 스피치, 리더십, 조직문화, 감정관리, 기업교육, 공공기관교육, 인사혁신처 적극행정 전담강사, 내성적인 당신을 위한 스피치 솔루션, 메이킹북스">
   <meta name="robots" content="index, follow">
   <meta name="naver-site-verification" content="bd4f93208aa39648cd5d230cd0bd656a529520ab" />
   <meta name="google-site-verification" content="dgCsmXrJvtJOH5fd-y9ubAEpxuHK4uj32FqG2GiwdzY" />
@@ -26,7 +26,8 @@
     "founder": {
       "@type": "Person",
       "name": "이승은",
-      "jobTitle": "대표강사"
+      "jobTitle": "대표강사",
+      "description": "저서 『내성적인 당신을 위한 스피치 솔루션』(메이킹북스) 저자"
     },
     "address": {
       "@type": "PostalAddress",
@@ -631,9 +632,11 @@
       color: var(--accent);
     }
     .career-badge.prev { background: var(--surface-alt); color: var(--ink-muted); }
+    .career-badge.book { background: #F3EADB; color: #8A6421; }
     .career-badge.edu { background: #E8EDF3; color: #44566D; }
     .career-badge.edu svg { width: 14px; height: 14px; display: block; }
     @media (prefers-color-scheme: dark) {
+      .career-badge.book { background: rgba(224, 188, 122, 0.16); color: #E6C98E; }
       .career-badge.edu { background: rgba(169, 181, 196, 0.16); color: #C3CFDC; }
     }
 
@@ -1387,6 +1390,7 @@
         img: "instructor.png",
         careers: [
           "고려대학교 행정전문대학원 정책학 석사",
+          "저서 『내성적인 당신을 위한 스피치 솔루션』 (메이킹북스)",
           "現 함께성장컨설팅 대표",
           "現 인사혁신처 적극행정 전담강사",
           "現 한국표준협회 전문위원",
@@ -1635,6 +1639,22 @@
           localStorage.setItem("site_patch_instructor_edu", "1");
         }
       } catch (e) {}
+      // 1회성 패치: 기기에 캐시된 이력(site_instructor)에 기존 저서를 추가
+      try {
+        if (localStorage.getItem("site_patch_instructor_book") !== "1") {
+          const BOOK = "저서 『내성적인 당신을 위한 스피치 솔루션』 (메이킹북스)";
+          const raw = localStorage.getItem("site_instructor");
+          if (raw) {
+            const obj = JSON.parse(raw);
+            if (obj && Array.isArray(obj.careers) && obj.careers.indexOf(BOOK) === -1) {
+              const eduIdx = obj.careers.findIndex(c => String(c).trim().startsWith("고려대학교"));
+              obj.careers.splice(eduIdx >= 0 ? eduIdx + 1 : 0, 0, BOOK);
+              localStorage.setItem("site_instructor", JSON.stringify(obj));
+            }
+          }
+          localStorage.setItem("site_patch_instructor_book", "1");
+        }
+      } catch (e) {}
     })();
 
     function getStore(key, fallback) {
@@ -1746,6 +1766,7 @@
         item.className = "career-item";
         const isCur = trimmed.startsWith("現") || trimmed.startsWith("현 ");
         const isPrev = !isCur && (trimmed.startsWith("前") || trimmed.startsWith("전 "));
+        const isBook = !isCur && !isPrev && (trimmed.startsWith("저서") || trimmed.startsWith("著"));
         const txt = document.createElement("span");
         if (isCur || isPrev) {
           const badge = document.createElement("span");
@@ -1753,8 +1774,16 @@
           badge.textContent = isPrev ? "前" : "現";
           txt.textContent = trimmed.replace(/^(現|前|현|전)\s*/, "");
           item.append(badge, txt);
+        } else if (isBook) {
+          // '저서' 접두어 항목은 著 배지로 표시하고 접두어를 뺀 책 제목·출판사를 보여 준다
+          const badge = document.createElement("span");
+          badge.className = "career-badge book";
+          badge.textContent = "著";
+          badge.setAttribute("aria-label", "저서");
+          txt.textContent = trimmed.replace(/^(저서|著)\s*/, "");
+          item.append(badge, txt);
         } else {
-          // 現/前 접두어가 없는 항목(예: 학력)은 같은 크기의 책 아이콘 배지로 표시
+          // 現/前/저서 접두어가 없는 항목(예: 학력)은 같은 크기의 책 아이콘 배지로 표시
           const badge = document.createElement("span");
           badge.className = "career-badge edu";
           badge.setAttribute("aria-label", "학력");
@@ -2445,7 +2474,7 @@
         addStylePanel(partOf(target, "secTitle"), target, null);
         addStylePanel(partOf(target, "secSub"), target, null);
         addStylePanel(partOf(target, "quote"), target, addInput("대표 한마디", "quote", d.quote));
-        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 現/前 배지, 아니면 책 아이콘 배지)", "careers", d.careers.join("\n"), true));
+        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 現/前 배지, '저서'로 시작하면 著 배지, 그 외는 책 아이콘 배지)", "careers", d.careers.join("\n"), true));
         addPhotoPicker("프로필 사진 바꾸기", d.img);
       } else if (target === "reviews") {
         document.getElementById("editModalTitle").textContent = "교육 후기 수정";
