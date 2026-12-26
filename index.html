@@ -632,12 +632,52 @@
       color: var(--accent);
     }
     .career-badge.prev { background: var(--surface-alt); color: var(--ink-muted); }
-    .career-badge.book { background: #F3EADB; color: #8A6421; }
     .career-badge.edu { background: #E8EDF3; color: #44566D; }
     .career-badge.edu svg { width: 14px; height: 14px; display: block; }
     @media (prefers-color-scheme: dark) {
-      .career-badge.book { background: rgba(224, 188, 122, 0.16); color: #E6C98E; }
       .career-badge.edu { background: rgba(169, 181, 196, 0.16); color: #C3CFDC; }
+    }
+
+    /* 저서: 이력 목록 아래 책 표지 + 도서 정보 */
+    .instructor-book {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .instructor-book-cover {
+      flex-shrink: 0;
+      height: 84px;
+      width: auto;
+      border-radius: 5px;
+      background: #47403C;
+      box-shadow: 0 4px 12px rgba(19, 34, 56, 0.22), 0 0 0 1px rgba(19, 34, 56, 0.06);
+    }
+    .instructor-book-meta { min-width: 0; }
+    .instructor-book-label {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+    .instructor-book-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+    .instructor-book-publisher {
+      margin-top: 2px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    @media (prefers-color-scheme: dark) {
+      .instructor-book-cover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(242, 239, 233, 0.12); }
     }
 
     /* Process */
@@ -1142,6 +1182,14 @@
           <div>
             <p class="instructor-quote" id="instructorQuote"></p>
             <div class="career-grid" id="careerGrid"></div>
+            <div class="instructor-book" id="instructorBook">
+              <img class="instructor-book-cover" src="book-speech-solution.jpg" alt="저서 『내성적인 당신을 위한 스피치 솔루션』 표지" width="400" height="593" loading="lazy">
+              <div class="instructor-book-meta">
+                <span class="instructor-book-label">저서</span>
+                <p class="instructor-book-title">내성적인 당신을 위한 스피치 솔루션</p>
+                <p class="instructor-book-publisher">메이킹북스</p>
+              </div>
+            </div>
           </div>
         </div>
         <button type="button" class="admin-edit-btn" data-edit="instructor">✎ 대표강사 소개·사진·이력 수정</button>
@@ -1390,7 +1438,6 @@
         img: "instructor.png",
         careers: [
           "고려대학교 행정전문대학원 정책학 석사",
-          "저서 『내성적인 당신을 위한 스피치 솔루션』 (메이킹북스)",
           "現 함께성장컨설팅 대표",
           "現 인사혁신처 적극행정 전담강사",
           "現 한국표준협회 전문위원",
@@ -1639,20 +1686,24 @@
           localStorage.setItem("site_patch_instructor_edu", "1");
         }
       } catch (e) {}
-      // 1회성 패치: 기기에 캐시된 이력(site_instructor)에 기존 저서를 추가
+      // 1회성 정리: 이전 패치로 기기에 캐시된 이력(site_instructor)에 들어간 저서 줄을 제거한다.
+      // (저서는 이력 목록이 아니라 그 아래 책 표지 + 도서 정보 영역으로 옮겼다)
       try {
-        if (localStorage.getItem("site_patch_instructor_book") !== "1") {
-          const BOOK = "저서 『내성적인 당신을 위한 스피치 솔루션』 (메이킹북스)";
+        if (localStorage.getItem("site_patch_instructor_book_remove") !== "1") {
           const raw = localStorage.getItem("site_instructor");
           if (raw) {
             const obj = JSON.parse(raw);
-            if (obj && Array.isArray(obj.careers) && obj.careers.indexOf(BOOK) === -1) {
-              const eduIdx = obj.careers.findIndex(c => String(c).trim().startsWith("고려대학교"));
-              obj.careers.splice(eduIdx >= 0 ? eduIdx + 1 : 0, 0, BOOK);
-              localStorage.setItem("site_instructor", JSON.stringify(obj));
+            if (obj && Array.isArray(obj.careers)) {
+              const kept = obj.careers.filter(c => !/^(저서|著)\s*/.test(String(c).trim()));
+              if (kept.length !== obj.careers.length) {
+                obj.careers = kept;
+                localStorage.setItem("site_instructor", JSON.stringify(obj));
+              }
             }
           }
+          // 예전 추가 패치가 다시 실행되지 않도록 기존 플래그도 세워 둔다
           localStorage.setItem("site_patch_instructor_book", "1");
+          localStorage.setItem("site_patch_instructor_book_remove", "1");
         }
       } catch (e) {}
     })();
@@ -1766,7 +1817,6 @@
         item.className = "career-item";
         const isCur = trimmed.startsWith("現") || trimmed.startsWith("현 ");
         const isPrev = !isCur && (trimmed.startsWith("前") || trimmed.startsWith("전 "));
-        const isBook = !isCur && !isPrev && (trimmed.startsWith("저서") || trimmed.startsWith("著"));
         const txt = document.createElement("span");
         if (isCur || isPrev) {
           const badge = document.createElement("span");
@@ -1774,16 +1824,8 @@
           badge.textContent = isPrev ? "前" : "現";
           txt.textContent = trimmed.replace(/^(現|前|현|전)\s*/, "");
           item.append(badge, txt);
-        } else if (isBook) {
-          // '저서' 접두어 항목은 著 배지로 표시하고 접두어를 뺀 책 제목·출판사를 보여 준다
-          const badge = document.createElement("span");
-          badge.className = "career-badge book";
-          badge.textContent = "著";
-          badge.setAttribute("aria-label", "저서");
-          txt.textContent = trimmed.replace(/^(저서|著)\s*/, "");
-          item.append(badge, txt);
         } else {
-          // 現/前/저서 접두어가 없는 항목(예: 학력)은 같은 크기의 책 아이콘 배지로 표시
+          // 現/前 접두어가 없는 항목(예: 학력)은 같은 크기의 책 아이콘 배지로 표시
           const badge = document.createElement("span");
           badge.className = "career-badge edu";
           badge.setAttribute("aria-label", "학력");
@@ -2474,7 +2516,7 @@
         addStylePanel(partOf(target, "secTitle"), target, null);
         addStylePanel(partOf(target, "secSub"), target, null);
         addStylePanel(partOf(target, "quote"), target, addInput("대표 한마디", "quote", d.quote));
-        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 現/前 배지, '저서'로 시작하면 著 배지, 그 외는 책 아이콘 배지)", "careers", d.careers.join("\n"), true));
+        addStylePanel(partOf(target, "career"), target, addInput("이력 목록 (한 줄에 하나씩 · 現/前으로 시작하면 現/前 배지, 아니면 책 아이콘 배지)", "careers", d.careers.join("\n"), true));
         addPhotoPicker("프로필 사진 바꾸기", d.img);
       } else if (target === "reviews") {
         document.getElementById("editModalTitle").textContent = "교육 후기 수정";
