@@ -638,20 +638,29 @@
       .career-badge.edu { background: rgba(169, 181, 196, 0.16); color: #C3CFDC; }
     }
 
-    /* 저서: 이력 목록 아래 책 표지 + 도서 정보 */
+    /* 저서: 이력 목록 아래 책 표지 + 도서 정보 (기존 저서·신간 2권) */
     .instructor-book {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 14px;
       margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
     }
+    @media (min-width: 960px) {
+      .instructor-book { grid-template-columns: 1fr 1fr; gap: 12px 18px; align-items: center; }
+    }
+    .instructor-book-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
     .instructor-book-cover {
       flex-shrink: 0;
       height: 84px;
       width: auto;
-      border-radius: 5px;
+      border-radius: 4px;
       background: #47403C;
       box-shadow: 0 4px 12px rgba(19, 34, 56, 0.22), 0 0 0 1px rgba(19, 34, 56, 0.06);
     }
@@ -676,6 +685,30 @@
       font-size: 0.8rem;
       color: var(--ink-muted);
     }
+    .instructor-book-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .instructor-book-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 9px;
+      min-height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg);
+      font-size: 0.76rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .instructor-book-link:hover { border-color: var(--accent); color: var(--accent); }
+    .instructor-book-link .arrow { font-size: 0.72em; line-height: 1; opacity: 0.8; }
     @media (prefers-color-scheme: dark) {
       .instructor-book-cover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(242, 239, 233, 0.12); }
     }
@@ -1183,11 +1216,24 @@
             <p class="instructor-quote" id="instructorQuote"></p>
             <div class="career-grid" id="careerGrid"></div>
             <div class="instructor-book" id="instructorBook">
-              <img class="instructor-book-cover" src="book-speech-solution.jpg" alt="저서 『내성적인 당신을 위한 스피치 솔루션』 표지" width="400" height="593" loading="lazy">
-              <div class="instructor-book-meta">
-                <span class="instructor-book-label">저서</span>
-                <p class="instructor-book-title">내성적인 당신을 위한 스피치 솔루션</p>
-                <p class="instructor-book-publisher">메이킹북스</p>
+              <div class="instructor-book-item">
+                <img class="instructor-book-cover" src="book-speech-solution.jpg" alt="저서 『내성적인 당신을 위한 스피치 솔루션』 표지" width="400" height="593" loading="lazy">
+                <div class="instructor-book-meta">
+                  <span class="instructor-book-label">저서</span>
+                  <p class="instructor-book-title">내성적인 당신을 위한 스피치 솔루션</p>
+                  <p class="instructor-book-publisher">메이킹북스</p>
+                </div>
+              </div>
+              <div class="instructor-book-item">
+                <img class="instructor-book-cover" src="book-pro-speech-structure.jpg" alt="저서 『직장에서 인정받는 프로는 말의 구조가 다르다』 표지" width="400" height="567" loading="lazy">
+                <div class="instructor-book-meta">
+                  <span class="instructor-book-label">신간</span>
+                  <p class="instructor-book-title">직장에서 인정받는 프로는 말의 구조가 다르다</p>
+                  <div class="instructor-book-links">
+                    <a class="instructor-book-link" href="https://bookk.co.kr/bookStore/6b2ca3b7c2977e74dbe62500" target="_blank" rel="noopener noreferrer" aria-label="직장에서 인정받는 프로는 말의 구조가 다르다 종이책 구매 페이지 (새 창)">종이책 <span class="arrow" aria-hidden="true">↗</span></a>
+                    <a class="instructor-book-link" href="https://eunoiaedu.upaper.kr/content/1237670" target="_blank" rel="noopener noreferrer" aria-label="직장에서 인정받는 프로는 말의 구조가 다르다 전자책 구매 페이지 (새 창)">전자책 <span class="arrow" aria-hidden="true">↗</span></a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
